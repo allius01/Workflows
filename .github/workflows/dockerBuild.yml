@@ -4,12 +4,15 @@ jobs:
   CICD-job:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
+      - name: Checkout the code
         uses: actions/checkout@v7
+        with:
+          repository: allius01/DevOpsCodeDemo
+          ref: master
       - name: Set up JDK 21
         uses: actions/setup-java@v6
         with:
-          distribution: "termurin"
+          distribution: "temurin"
           java-version: "21"
       - name: Build with maven
         run: mvn clean package
